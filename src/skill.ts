@@ -25,6 +25,8 @@ This skill is the complete contract: if it isn't here, spool doesn't do it.
 
 The one law: never write app-owned files — design/canvas.json and design/.spool/ are spool's. Everything else under design/ is yours to author, rename, and delete. Frame authoring needs no locks or shared registries: parallel agents stay safe by writing separate frame folders. Lifecycle commands coordinate machine-global state inside spool.
 
+When design/AGENTS.md exists, it holds this project's own rules for its canvas: read it before authoring. For a method to design with (explore takes on a question with designer agents, adopt a winner, keep the canvas in step with the code), install the spool-design skill: \`npx skills add liamvinberg/spool --skill spool-design\`.
+
 A frame is born by writing design/frames/<name>/frame.tsx default-exporting one React component — no registration, no \`spool new\`. It appears on the canvas live. Variants are \`--\`-named sibling folders (checkout--empty). spool owns the document: pinned React, Tailwind compiled at serve, preflight, tokens, fonts, the flow runtime are all injected — write only the component.
 
 Lifecycle (offline, take a path):

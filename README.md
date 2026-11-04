@@ -36,6 +36,7 @@ Ask your agent to run `spool skill`, then describe what you want to make. Your a
 
 - **Try it live.** Click buttons, fill in forms, and walk through flows between frames.
 - **Compare directions.** Put variations side by side, then keep the parts that work.
+- **Design with a method.** `npx skills add liamvinberg/spool --skill spool-design` gives your agent spool-design: rounds of takes by designer agents, a winner adopted into the app, and a canvas kept in step with your code.
 - **Keep your files.** Frames and shared components live in your project. Use Git to track changes.
 
 ## Commands
