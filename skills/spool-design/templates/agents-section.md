@@ -2,17 +2,17 @@
 
 Three pages under `frames/`, nothing else:
 
-- `app/` is the product as decided: one frame per screen, grouped by <who uses it | surface> (`<group>/`, `<group>/`), plain names, linked so it clicks through. States of a screen are `--` siblings (`checkout--empty`). It matches the shipped code, except the frames listed under To build in `Questions` below, which are decided and not built yet. A new proposal starts from the `app/` frame it changes.
+- `app/` is the product as decided: one frame per screen, grouped by <who uses it | surface> (`<group>/`, `<group>/`), plain names, linked so it clicks through. States of a screen are `--` siblings (`checkout--empty`). It matches the shipped code, except the frames whose row in `Questions` below says to build: decided, not built yet. A new proposal starts from the `app/` frame it changes.
 - `system/` is the design system, live: `tokens` and one sheet per component family. `DESIGN.md` at the repo root is its document.
-- `explore/<question>/` holds the takes on one open question, and only while it is open. Takes are temporary: when one wins it is redrawn into `app/` and the question's page is deleted, losers included. Git and the ticket keep the record.
+- `explore/<question>/` holds the takes on one open question, and only while it is open. Takes are temporary: the turn one wins it is redrawn into `app/`, marked to build, and the question's page is deleted, losers included. The ticket and the history keep the record.
 
-Only `canvas.json`, `AGENTS.md`, `CLAUDE.md`, `frames/` and `shared/` sync. Notes and records live in this file; images and fonts in `shared/assets/`; screenshots and scratch files outside `design/`.
+Notes and records live in this file; images and fonts in `shared/assets/`; screenshots and scratch files outside `design/`.
 
 ## Names and placement
 
 - A take is `<subject>-<take>`, where `<take>` says the idea in a word or two (`settings-ledger`). Only a state carries `--` (`settings-ledger--empty`).
-- Inside a question, rounds go across and takes go down: round one is the first column, each later round the next column `1600` to the right, takes in a column stacked at `y + h + 120`.
-- Several screens that are not competing (a flow, states of one screen) share one `y` and step by `x + 1600`.
+- Inside a question, takes go down and states go across: a row is a thing you choose between, a column is the same thing in another state. Each row sits at `y + h + 160` below the one above, each state at `x + w + 160` beside it, and a later round starts below the last.
+- Several screens that are not competing (a flow) share one row the same way.
 - Write `w` and `h` in `frame.json` before the frame exists; heights are measured, not guessed.
 
 ## Shared
@@ -58,12 +58,7 @@ Import by the design-root path from anywhere: `import { cn } from "shared/lib/ut
 
 Audited at: <commit sha, or none>
 
-### Open
+One line per row, a pointer: where the question stands is `round <n>`, `to build: <app frames>, <date>`, or `stale`. A decision's story lives in its ticket.
 
-| Question | Ticket | Round | Where it stands |
-| --- | --- | --- | --- |
-
-### To build
-
-| App frames | Ticket | Decided | What changed |
+| Question | Kind | Ticket | Stands |
 | --- | --- | --- | --- |
