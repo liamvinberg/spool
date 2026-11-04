@@ -53,7 +53,9 @@ function files(): string[] {
 	return SCAN.flatMap((dir) =>
 		existsSync(join(ROOT, dir))
 			? readdirSync(join(ROOT, dir), { recursive: true, withFileTypes: true })
-					.filter((entry) => entry.isFile() && /\.(tsx?|css)$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name))
+					.filter(
+						(entry) => entry.isFile() && /\.(tsx?|css)$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name),
+					)
 					.map((entry) => relative(ROOT, join(entry.parentPath, entry.name)))
 			: [],
 	).filter((path) => !EXEMPT.has(path) && !path.includes("node_modules"));
@@ -77,7 +79,8 @@ function main(shrink: boolean): number {
 			const has = now[path]?.[rule] ?? 0;
 			const may = allowed[path]?.[rule] ?? 0;
 			if (has > may) problems.push(`${path}: ${has} ${rule}, allowed ${may}; use a token`);
-			else if (has < may && !shrink) problems.push(`${path}: ${has} ${rule}, allowed ${may}; run \`pnpm design:lint --shrink\``);
+			else if (has < may && !shrink)
+				problems.push(`${path}: ${has} ${rule}, allowed ${may}; run \`pnpm design:lint --shrink\``);
 		}
 	}
 	if (shrink) {

@@ -53,8 +53,11 @@ function code(): string[] {
 		seen.add(file);
 		for (const [, spec] of readFileSync(file, "utf8").matchAll(/from "(\.{1,2}\/[^"]+)"/g)) {
 			const base = join(dirname(file), spec ?? "");
-			const found = [".tsx", ".ts", "/index.tsx", "/index.ts"].map((ext) => base + ext).find((path) => existsSync(path));
-			if (found === undefined) throw new Error(`design sync: ${relative(ROOT, file)} imports ${spec}, which is not a file`);
+			const found = [".tsx", ".ts", "/index.tsx", "/index.ts"]
+				.map((ext) => base + ext)
+				.find((path) => existsSync(path));
+			if (found === undefined)
+				throw new Error(`design sync: ${relative(ROOT, file)} imports ${spec}, which is not a file`);
 			todo.push(found);
 		}
 	}
@@ -105,7 +108,9 @@ function main(check: boolean): number {
 	const stale = drift();
 	if (check) {
 		if (stale.length === 0) return 0;
-		console.error(`design sync: the canvas has drifted from the code in ${stale.join(", ")}; run \`pnpm design:sync\``);
+		console.error(
+			`design sync: the canvas has drifted from the code in ${stale.join(", ")}; run \`pnpm design:sync\``,
+		);
 		return 1;
 	}
 	const want = synced();
