@@ -10,7 +10,7 @@ Sets a project up so every later stage runs without the user repeating themselve
    - the base theme, dark or light (the other becomes the second palette);
    - how `app/` groups screens: by who uses them (`everyone/`, `admin/`) or by surface (`product/`, `site/`);
    - references the user already likes, and anything banned in this product.
-4. **Write the rules.** Append [`templates/agents-section.md`](templates/agents-section.md) to `design/AGENTS.md` below spool's own header: the grouping filled in, the `Brief` from the answers, `Questions` empty. Where `design/AGENTS.md` already has rules saying the same thing, replace them rather than adding a second set. Show the user the brief's first sentence. Done when they confirm it. Make sure the repo's root `AGENTS.md` (or `CLAUDE.md`) has the line: "Design lives in `design/` (spool). Read `design/AGENTS.md` before shaping UI; when `DESIGN.md` exists, read it first."
+4. **Write the rules.** Append [`templates/agents-section.md`](templates/agents-section.md) to `design/AGENTS.md` below spool's own header: the grouping filled in, the `Brief` from the answers, `Questions` empty. Where `design/AGENTS.md` already has rules saying the same thing, replace them rather than adding a second set. Show the user the brief's first sentence. Done when they confirm it.
 5. **Existing design system.** When one governs the product, `system/` mirrors it instead of being derived from a winner: run [system](system.md) in mirror mode now. Every take is then drawn with its tokens and components.
 
 Done when the brief is confirmed, `design/AGENTS.md` holds the rules, `Brief` and `Questions`, and `spool check` passes.

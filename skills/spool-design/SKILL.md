@@ -1,17 +1,19 @@
 ---
-name: loom
-description: Design a product on a spool canvas. Use to start a project's design/ folder, explore takes on a screen with designer agents, grow the design system, adopt a winning take into app/, or audit app/ against the code. Implementing a decided design in product code is ordinary coding, outside loom.
+name: spool-design
+description: Design on a spool canvas. Use to explore takes on a screen or a product's look with designer agents (design, prototype, try variations), adopt a winner into app/, grow the design system, audit the canvas against the code, or set up a project's design/ folder.
 ---
 
-# loom
+# spool-design
 
-A method for designing a product on a [spool](https://spool.page) canvas. The canvas holds three things, and every stage below keeps them true:
+A method for designing a product on a spool canvas. Run `spool skill` and read the project's `design/AGENTS.md` before any stage: the skill is the contract for the medium, the file is this project's rules.
+
+The canvas holds three pages, and every stage keeps them true:
 
 - `app/` is the product as decided: one frame per screen, linked so it clicks through. Shipped code wins over it; a screen decided but not yet built is marked **to build**.
 - `system/` is the design system, live: tokens and primitives, each drawn on a sheet.
-- `explore/<question>/` holds **takes** on one open question. Always temporary: when a take wins, it moves into `app/` and the question's page is deleted, losers included.
+- `explore/<question>/` holds **takes** on one open question. Always temporary: when a take wins, it moves into `app/` the same turn and the question's page is deleted, losers included.
 
-The full rules for the folders, names and placement live in the project's `design/AGENTS.md`, written by init from [`templates/agents-section.md`](templates/agents-section.md). Read it and run `spool skill` (or the CLI `design/AGENTS.md` names) before any stage: `spool skill` is the contract for the medium.
+`design/AGENTS.md` holds the project's copy of these rules (pages, names, placement, `shared/`), written by init from [`templates/agents-section.md`](templates/agents-section.md), plus its `Brief` and `Questions`. It travels with the team, so a teammate's agent keeps the rules without this skill. Where an older file there says otherwise about when a take moves, the stages here win and [audit](audit.md) rewrites the file to match.
 
 ## Pick the stage
 
@@ -20,9 +22,9 @@ The stages are a menu, never a pipeline. Pick from the repo's state and the ask,
 | State or ask | Stage |
 | --- | --- |
 | no `design/` folder, or `design/AGENTS.md` without a `Brief` | [init](init.md) |
-| "explore", "try", "takes on", "what could X look like", "more" | [explore](explore.md) |
+| "design", "explore", "try", "takes on", "variations", "what could X look like", "more" | [explore](explore.md) |
 | "go with", "adopt", "pick" a take | [adopt](adopt.md), which runs [system](system.md) first when `system/` is empty |
-| "is app up to date", "audit", and the first step of every explore | [audit](audit.md) |
+| "is app up to date", "audit", "clean up", and the first step of every explore | [audit](audit.md) |
 
 Asking to explore is asking for designer agents: explore spawns them without a second confirmation. No other stage spawns agents.
 
@@ -30,15 +32,15 @@ Asking to explore is asking for designer agents: explore spawns them without a s
 
 Two layers, both read before drawing or judging anything:
 
-- **Global taste**: the user's global instructions (`CLAUDE.md`, `AGENTS.md`) may hold a line starting `loom taste:` listing files. Read every one. The file marked `(rejections)` is where global reasons land.
+- **Personal taste**: `~/.config/spool/taste.md`, when it exists.
 - **Project taste**: the `Brief` in `design/AGENTS.md`, its `Not here` list included.
 
-When the user gives a reason for rejecting a take, write it down verbatim with the date and project: in the rejections file when it is about design anywhere, in the `Brief`'s `Not here` when it is about this product. When the reason does not say which, ask that one question. A deleted take with no reason given steers the next round only, and is never written down as taste.
+When the user gives a reason for rejecting a take, write it down verbatim with the date and project: in the taste file when it is about design anywhere (create the file with the first one), in `Not here` when it is about this product. When the reason does not say which, ask that one question. A take deleted with no reason given steers the next round only.
 
 ## Ledger
 
-`Questions` in `design/AGENTS.md` is the one record of where design stands: every open question with its ticket and round, every decided screen still to build, and the commit the last audit checked. Each stage that changes where something stands rewrites its row.
+`Questions` in `design/AGENTS.md` is the one record of where design stands: one row per open question and per decided screen still to build, and the commit the last audit checked. A row is one line, a pointer: the question, its kind, its ticket, where it stands. The story of a decision lives in its ticket. Each stage that changes where something stands rewrites its row.
 
-## What travels
+## Where files go
 
-spool syncs only `canvas.json`, `AGENTS.md`, `CLAUDE.md`, `frames/` and `shared/` inside `design/`. Everything loom writes lives there: notes and records as sections of `design/AGENTS.md`, images and fonts under `shared/assets/`, a take's code beside its `frame.tsx`. Screenshots, captures and scratch files go to your scratchpad or `design/.spool/` (spool's own), never loose in `design/`.
+Everything this skill writes stays inside what travels (`spool skill team`): records as sections of `design/AGENTS.md`, images and fonts under `shared/assets/`, a take's code beside its `frame.tsx`. Screenshots, captures and scratch files go to your scratchpad, outside `design/`.
